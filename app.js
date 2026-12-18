@@ -213,7 +213,7 @@ function renderFootballField() {
       markings += `
         <line x1="0" y1="${y}"
               x2="${fieldWidth}" y2="${y}"
-              stroke="white"
+              stroke="#242424"
               stroke-width="0.09"
               opacity="0.85"/>
       `;
@@ -224,11 +224,11 @@ function renderFootballField() {
       markings += `
         <line x1="13.333" y1="${y - 0.18}"
               x2="13.333" y2="${y + 0.18}"
-              stroke="white" stroke-width="0.08"/>
+              stroke="#242424" stroke-width="0.08"/>
 
         <line x1="40" y1="${y - 0.18}"
               x2="40" y2="${y + 0.18}"
-              stroke="white" stroke-width="0.08"/>
+              stroke="#242424" stroke-width="0.08"/>
       `;
     }
 
@@ -242,12 +242,12 @@ function renderFootballField() {
 
       markings += `
         <text x="5" y="${y - 1}"
-              fill="white" font-size="2.1"
+              fill="#242424" font-size="2.1"
               font-weight="bold"
               text-anchor="middle">${number}</text>
 
         <text x="48" y="${y - 1}"
-              fill="white" font-size="2.1"
+              fill="#242424" font-size="2.1"
               font-weight="bold"
               text-anchor="middle">${number}</text>
       `;
@@ -260,19 +260,19 @@ function renderFootballField() {
     endZones = `
       <rect x="0" y="0"
             width="${fieldWidth}" height="10"
-            fill="#1e6134"/>
+            fill="#d4a72c"/>
 
       <rect x="0" y="110"
             width="${fieldWidth}" height="10"
-            fill="#1e6134"/>
+            fill="#d4a72c"/>
 
       <text x="${fieldWidth / 2}" y="5.8"
-            fill="white" font-size="3"
+            fill="#242424" font-size="3"
             text-anchor="middle"
             font-weight="bold">FREMONT TIGERS</text>
 
       <text x="${fieldWidth / 2}" y="115.8"
-            fill="white" font-size="3"
+            fill="#242424" font-size="3"
             text-anchor="middle"
             font-weight="bold">FREMONT TIGERS</text>
     `;
@@ -288,7 +288,7 @@ function renderFootballField() {
       <rect x="0" y="0"
             width="${fieldWidth}"
             height="${fieldLength}"
-            fill="#287b43"/>
+            fill="#ffffff"/>
 
       ${endZones}
 
@@ -296,7 +296,7 @@ function renderFootballField() {
             width="${fieldWidth}"
             height="${fieldLength}"
             fill="none"
-            stroke="white"
+            stroke="#242424"
             stroke-width="0.2"/>
 
       ${markings}
