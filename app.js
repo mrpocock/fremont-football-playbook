@@ -27,10 +27,8 @@ const privatePages = [
 // ==========================================
 
 function navigateTo(page) {
-
   if (!pageTitles[page]) return;
 
-  // Update active navigation item
   document.querySelectorAll(".nav-item").forEach(button => {
     button.classList.toggle(
       "active",
@@ -38,17 +36,16 @@ function navigateTo(page) {
     );
   });
 
-  // Update page title
   document.getElementById("page-title").textContent =
     pageTitles[page];
 
-  // Update page content
   if (page === "dashboard") {
     showDashboard();
+  } else if (page === "designer") {
+    showPlayDesigner();
   } else {
     showPlaceholder(page);
   }
-
 }
 
 // ==========================================
@@ -56,7 +53,6 @@ function navigateTo(page) {
 // ==========================================
 
 function showDashboard() {
-
   const dashboard = document.getElementById("pageContent");
 
   dashboard.innerHTML = `
@@ -77,16 +73,13 @@ function showDashboard() {
     </div>
 
     <div class="dashboard-grid">
-
       <div class="dashboard-card offense-card"
            data-navigate="offense">
         <div class="card-icon">🏈</div>
         <span class="card-category">OFFENSIVE SYSTEM</span>
         <h3>Offensive Playbook</h3>
-        <p>
-          Browse offensive formations, run concepts,
-          passing concepts, and plays.
-        </p>
+        <p>Browse offensive formations, run concepts,
+        passing concepts, and plays.</p>
         <span class="card-link">Explore Offense →</span>
       </div>
 
@@ -95,13 +88,10 @@ function showDashboard() {
         <div class="card-icon">🛡</div>
         <span class="card-category">DEFENSIVE SYSTEM</span>
         <h3>Defensive Playbook</h3>
-        <p>
-          Browse defensive fronts, coverages,
-          blitzes, and defensive calls.
-        </p>
+        <p>Browse defensive fronts, coverages,
+        blitzes, and defensive calls.</p>
         <span class="card-link">Explore Defense →</span>
       </div>
-
     </div>
 
     <div class="section-heading">
@@ -110,7 +100,6 @@ function showDashboard() {
     </div>
 
     <div class="tools-grid">
-
       <div class="tool-card" data-navigate="designer">
         <span>✎</span>
         <h4>Play Designer</h4>
@@ -134,7 +123,6 @@ function showDashboard() {
         <h4>Playbook Management</h4>
         <p>Manage your football system.</p>
       </div>
-
     </div>
 
     <div class="section-heading">
@@ -151,13 +139,59 @@ function showDashboard() {
 }
 
 // ==========================================
+// PLAY DESIGNER
+// ==========================================
+
+function showPlayDesigner() {
+  const content = document.getElementById("pageContent");
+
+  content.innerHTML = `
+    <div class="welcome-section">
+      <div>
+        <span class="eyebrow">COACHING WORKSPACE</span>
+        <h1>Play Designer</h1>
+        <p>Build and diagram Fremont Tigers football plays.</p>
+      </div>
+    </div>
+
+    <div class="designer-toolbar">
+
+      <div class="toolbar-group">
+        <label for="field-size">Field Template</label>
+        <select id="field-size">
+          <option value="30">30-Yard Template</option>
+          <option value="full">Full Field</option>
+        </select>
+      </div>
+
+      <div class="toolbar-group">
+        <label for="snap-grid">Snap to Grid</label>
+        <select id="snap-grid">
+          <option value="off">Off</option>
+          <option value="1" selected>1 Yard</option>
+          <option value="0.5">Half Yard</option>
+          <option value="0.25">Quarter Yard</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="field-designer-container">
+      <div id="football-field" class="football-field">
+        <div class="field-placeholder">
+          Football Field Coming Soon
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ==========================================
 // PLACEHOLDER PAGES
 // ==========================================
 
 function showPlaceholder(page) {
-
   const content = document.getElementById("pageContent");
-
   const isPrivate = privatePages.includes(page);
 
   content.innerHTML = `
@@ -181,9 +215,7 @@ function showPlaceholder(page) {
     <div class="empty-state">
       <div>🏈</div>
       <h3>Coming Soon</h3>
-      <p>
-        We're building this section of the football playbook.
-      </p>
+      <p>We're building this section of the football playbook.</p>
     </div>
   `;
 }
@@ -193,7 +225,6 @@ function showPlaceholder(page) {
 // ==========================================
 
 document.addEventListener("click", function(event) {
-
   const navButton = event.target.closest("[data-page]");
 
   if (navButton) {
@@ -206,7 +237,6 @@ document.addEventListener("click", function(event) {
   if (navigationCard) {
     navigateTo(navigationCard.dataset.navigate);
   }
-
 });
 
 // ==========================================
@@ -214,7 +244,5 @@ document.addEventListener("click", function(event) {
 // ==========================================
 
 document.addEventListener("DOMContentLoaded", function() {
-
   navigateTo("dashboard");
-
 });
