@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Fremont Football Playbook</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="brand">
+        <div class="brand-logo">F</div>
+        <div class="brand-text">
+          <h1>FREMONT</h1>
+          <span>FOOTBALL PLAYBOOK</span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-label">MAIN MENU</span>
+
+        <button class="nav-item active" data-page="dashboard">
+          <span>⌂</span> Dashboard
+        </button>
+
+        <button class="nav-item" data-page="offense">
+          <span>🏈</span> Offensive Playbook
+        </button>
+
+        <button class="nav-item" data-page="defense">
+          <span>🛡</span> Defensive Playbook
+        </button>
+
+        <button class="nav-item" data-page="formations">
+          <span>▦</span> Formation Library
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-label">COACHING TOOLS</span>
+
+        <button class="nav-item" data-page="designer">
+          <span>✎</span> Play Designer
+        </button>
+
+        <button class="nav-item" data-page="formation-builder">
+          <span>＋</span> Formation Builder
+        </button>
+
+        <button class="nav-item" data-page="practice">
+          <span>▤</span> Practice Planning
+        </button>
+
+        <button class="nav-item" data-page="management">
+          <span>⚙</span> Playbook Management
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span>Fremont Tigers Football</span>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">Dashboard</h2>
+          <p>Fremont Tigers Football</p>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="public-label">PUBLIC PLAYBOOK</span>
+          <button class="login-button" id="loginButton">
+            Coach Login
+          </button>
+        </div>
+      </header>
+
+      <section class="page-content" id="pageContent">
+
+        <!-- DASHBOARD -->
+        <div class="welcome-section">
+          <div>
+            <span class="eyebrow">FOOTBALL COACHING HQ</span>
+            <h1>Welcome to the Playbook.</h1>
+            <p>
+              Your home for offensive concepts, defensive schemes,
+              formations, and football preparation.
+            </p>
+          </div>
+        </div>
+
+        <!-- PLAYBOOK CARDS -->
+        <div class="section-heading">
+          <h3>Playbooks</h3>
+          <span>Explore the system</span>
+        </div>
+
+        <div class="dashboard-grid">
+
+          <div class="dashboard-card offense-card"
+               data-navigate="offense">
+            <div class="card-icon">🏈</div>
+            <span class="card-category">OFFENSIVE SYSTEM</span>
+            <h3>Offensive Playbook</h3>
+            <p>
+              Browse offensive formations, run concepts,
+              passing concepts, and plays.
+            </p>
+            <span class="card-link">Explore Offense →</span>
+          </div>
+
+          <div class="dashboard-card defense-card"
+               data-navigate="defense">
+            <div class="card-icon">🛡</div>
+            <span class="card-category">DEFENSIVE SYSTEM</span>
+            <h3>Defensive Playbook</h3>
+            <p>
+              Browse defensive fronts, coverages,
+              blitzes, and defensive calls.
+            </p>
+            <span class="card-link">Explore Defense →</span>
+          </div>
+
+        </div>
+
+        <!-- COACHING TOOLS -->
+        <div class="section-heading">
+          <h3>Coaching Tools</h3>
+          <span>Private coaching workspace</span>
+        </div>
+
+        <div class="tools-grid">
+
+          <div class="tool-card" data-navigate="designer">
+            <span>✎</span>
+            <h4>Play Designer</h4>
+            <p>Create and diagram football plays.</p>
+          </div>
+
+          <div class="tool-card" data-navigate="formations">
+            <span>▦</span>
+            <h4>Formation Library</h4>
+            <p>Build and organize formations.</p>
+          </div>
+
+          <div class="tool-card" data-navigate="practice">
+            <span>▤</span>
+            <h4>Practice Planning</h4>
+            <p>Organize practice activities.</p>
+          </div>
+
+          <div class="tool-card" data-navigate="management">
+            <span>⚙</span>
+            <h4>Playbook Management</h4>
+            <p>Manage your football system.</p>
+          </div>
+
+        </div>
+
+        <!-- RECENT PLAYS -->
+        <div class="section-heading">
+          <h3>Recently Added Plays</h3>
+          <span>Latest additions to the playbook</span>
+        </div>
+
+        <div class="empty-state">
+          <div>🏈</div>
+          <h3>No plays added yet</h3>
+          <p>Your saved plays will appear here.</p>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
