@@ -561,3 +561,72 @@ button {
   width: 100%;
   height: auto;
 }
+
+/* ==========================================
+   GAME PLANNING - OPPONENT SCOUTING
+========================================== */
+
+.scouting-form-card {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 30px;
+}
+
+.scouting-form-card .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.scouting-form-card .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scouting-form-card .form-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #242424;
+}
+
+.scouting-form-card .form-group input,
+.scouting-form-card .form-group select,
+.scouting-form-card .form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d8d8d8;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 14px;
+  background: #ffffff;
+  color: #242424;
+}
+
+.scouting-form-card .form-group input:focus,
+.scouting-form-card .form-group select:focus,
+.scouting-form-card .form-group textarea:focus {
+  outline: none;
+  border-color: #d4a72c;
+  box-shadow: 0 0 0 2px rgba(212, 167, 44, 0.15);
+}
+
+.scouting-form-card .form-group textarea {
+  resize: vertical;
+}
+
+.scouting-form-card .full-width {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 700px) {
+  .scouting-form-card .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scouting-form-card .full-width {
+    grid-column: auto;
+  }
+}
