@@ -191,6 +191,7 @@ function showPlayDesigner() {
 // FOOTBALL FIELD RENDERER
 // ==========================================
 
+
 function renderFootballField() {
   const field = document.getElementById("football-field");
 
@@ -201,7 +202,6 @@ function renderFootballField() {
 
   let markings = "";
 
-  // Yard lines and hash marks
   for (let y = 0; y <= fieldLength; y++) {
 
     // Main yard lines every 5 yards
@@ -215,41 +215,32 @@ function renderFootballField() {
       `;
     }
 
-    // Hash marks at every yard
-    if (y % 1 === 0) {
-      markings += `
-        <line x1="13.333" y1="${y - 0.18}"
-              x2="13.333" y2="${y + 0.18}"
-              stroke="#242424" stroke-width="0.08"/>
+    // Hash marks every yard
+    markings += `
+      <line x1="13.333" y1="${y - 0.18}"
+            x2="13.333" y2="${y + 0.18}"
+            stroke="#888888" stroke-width="0.08"/>
 
-        <line x1="40" y1="${y - 0.18}"
-              x2="40" y2="${y + 0.18}"
-              stroke="#242424" stroke-width="0.08"/>
-      `;
-    }
+      <line x1="40" y1="${y - 0.18}"
+            x2="40" y2="${y + 0.18}"
+            stroke="#888888" stroke-width="0.08"/>
+    `;
 
     // Yard numbers every 10 yards
     if (y > 0 && y < fieldLength && y % 10 === 0) {
-      let number = y;
-
-      if (fullField && y > 60) {
-        number = 120 - y;
-      }
-
       markings += `
         <text x="5" y="${y - 1}"
               fill="#242424" font-size="2.1"
               font-weight="bold"
-              text-anchor="middle">${number}</text>
+              text-anchor="middle">${y}</text>
 
         <text x="48" y="${y - 1}"
               fill="#242424" font-size="2.1"
               font-weight="bold"
-              text-anchor="middle">${number}</text>
+              text-anchor="middle">${y}</text>
       `;
     }
   }
-
 
   field.innerHTML = `
     <svg
@@ -275,6 +266,7 @@ function renderFootballField() {
     </svg>
   `;
 }
+
 
 
 // ==========================================
