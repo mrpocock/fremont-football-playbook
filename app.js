@@ -46,6 +46,8 @@ function navigateTo(page) {
     showPlayDesigner();
   } else if (page === "coaching-tools") {
     showCoachingTools();
+  } else if (page === "management") {
+    showPlaybookManagement();
   } else {
     showPlaceholder(page);
   }
@@ -363,6 +365,101 @@ function showCoachingTools() {
     </div>
   `;
 }
+
+
+// ==========================================
+// PLAYBOOK MANAGEMENT
+// ==========================================
+
+function showPlaybookManagement() {
+  const content = document.getElementById("pageContent");
+
+  content.innerHTML = `
+    <div class="welcome-section">
+      <div>
+        <span class="eyebrow">PRIVATE COACHING WORKSPACE</span>
+        <h1>Playbook Management</h1>
+        <p>
+          Organize, manage, and publish the Fremont Tigers
+          offensive and defensive playbooks.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <h3>Manage Your Playbooks</h3>
+      <span>Team playbook organization</span>
+    </div>
+
+    <div class="dashboard-grid">
+
+      <div class="dashboard-card offense-card">
+        <div class="card-icon">🏈</div>
+        <span class="card-category">OFFENSIVE SYSTEM</span>
+        <h3>Offensive Playbook</h3>
+        <p>
+          Manage offensive formations, run concepts,
+          passing concepts, and individual plays.
+        </p>
+        <span class="card-link">Offensive Play Management</span>
+      </div>
+
+      <div class="dashboard-card defense-card">
+        <div class="card-icon">🛡</div>
+        <span class="card-category">DEFENSIVE SYSTEM</span>
+        <h3>Defensive Playbook</h3>
+        <p>
+          Manage defensive fronts, coverages,
+          blitz packages, and individual calls.
+        </p>
+        <span class="card-link">Defensive Play Management</span>
+      </div>
+
+    </div>
+
+    <div class="section-heading">
+      <h3>Playbook Organization</h3>
+      <span>Management tools</span>
+    </div>
+
+    <div class="tools-grid">
+
+      <div class="tool-card">
+        <span>▦</span>
+        <h4>Formation Organization</h4>
+        <p>Group plays by offensive and defensive formations.</p>
+      </div>
+
+      <div class="tool-card">
+        <span>🏷</span>
+        <h4>Play Categories</h4>
+        <p>Organize plays by run, pass, coverage, and concept.</p>
+      </div>
+
+      <div class="tool-card">
+        <span>🌐</span>
+        <h4>Publishing</h4>
+        <p>Control which plays are available in the public playbook.</p>
+      </div>
+
+    </div>
+
+    <div class="section-heading">
+      <h3>Playbook Activity</h3>
+      <span>Current status</span>
+    </div>
+
+    <div class="empty-state">
+      <div>📚</div>
+      <h3>No plays managed yet</h3>
+      <p>
+        Your organized plays and playbook activity
+        will appear here.
+      </p>
+    </div>
+  `;
+}
+
 
 // ==========================================
 // CLICK EVENTS
