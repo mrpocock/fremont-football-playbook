@@ -9,6 +9,7 @@ const pageTitles = {
   offense: "Offensive Playbook",
   defense: "Defensive Playbook",
   formations: "Formation Library",
+  "coaching-tools": "Coaching Tools",
   designer: "Play Designer",
   "formation-builder": "Formation Builder",
   practice: "Practice Planning",
@@ -43,6 +44,8 @@ function navigateTo(page) {
     showDashboard();
   } else if (page === "designer") {
     showPlayDesigner();
+  } else if (page === "coaching-tools") {
+    showCoachingTools();
   } else {
     showPlaceholder(page);
   }
@@ -284,6 +287,79 @@ function showPlaceholder(page) {
       <div>🏈</div>
       <h3>Coming Soon</h3>
       <p>We're building this section of the football playbook.</p>
+    </div>
+  `;
+}
+
+
+// ==========================================
+// COACHING TOOLS DASHBOARD
+// ==========================================
+
+function showCoachingTools() {
+  const content = document.getElementById("pageContent");
+
+  content.innerHTML = `
+    <div class="welcome-section">
+      <div>
+        <span class="eyebrow">PRIVATE STAFF WORKSPACE</span>
+        <h1>Coaching Tools</h1>
+        <p>
+          Manage your football program, organize your team,
+          and prepare for game day.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <h3>Team Operations</h3>
+      <span>Staff resources</span>
+    </div>
+
+    <div class="tools-grid">
+
+      <div class="tool-card" data-navigate="management">
+        <span>📚</span>
+        <h4>Playbook Management</h4>
+        <p>Organize offensive and defensive plays.</p>
+      </div>
+
+      <div class="tool-card" data-navigate="practice">
+        <span>📋</span>
+        <h4>Practice Planner</h4>
+        <p>Build and organize daily practices.</p>
+      </div>
+
+      <div class="tool-card">
+        <span>🏈</span>
+        <h4>Game Planning</h4>
+        <p>Prepare weekly game plans and scouting notes.</p>
+      </div>
+
+      <div class="tool-card">
+        <span>👥</span>
+        <h4>Player Personnel</h4>
+        <p>Organize player information and depth charts.</p>
+      </div>
+
+      <div class="tool-card">
+        <span>📝</span>
+        <h4>Team Notes</h4>
+        <p>Keep staff notes and coaching information.</p>
+      </div>
+
+      <div class="tool-card" data-navigate="formation-builder">
+        <span>▦</span>
+        <h4>Formation Builder</h4>
+        <p>Create and organize reusable formations.</p>
+      </div>
+
+      <div class="tool-card" data-navigate="designer">
+        <span>✎</span>
+        <h4>Play Designer</h4>
+        <p>Create and diagram football plays.</p>
+      </div>
+
     </div>
   `;
 }
