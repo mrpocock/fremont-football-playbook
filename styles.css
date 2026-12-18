@@ -630,3 +630,14 @@ button {
     grid-column: auto;
   }
 }
+
+.scouting-form-card .primary-button {
+  background-color: #d4a72c;
+  color: #171717;
+  border: none;
+  font-weight: 700;
+}
+
+.scouting-form-card .primary-button:hover {
+  background-color: #bd9220;
+}
