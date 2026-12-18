@@ -225,21 +225,6 @@ function renderFootballField() {
             x2="40" y2="${y + 0.18}"
             stroke="#888888" stroke-width="0.08"/>
     `;
-
-    // Yard numbers every 10 yards
-    if (y > 0 && y < fieldLength && y % 10 === 0) {
-      markings += `
-        <text x="5" y="${y - 1}"
-              fill="#242424" font-size="2.1"
-              font-weight="bold"
-              text-anchor="middle">${y}</text>
-
-        <text x="48" y="${y - 1}"
-              fill="#242424" font-size="2.1"
-              font-weight="bold"
-              text-anchor="middle">${y}</text>
-      `;
-    }
   }
 
   field.innerHTML = `
