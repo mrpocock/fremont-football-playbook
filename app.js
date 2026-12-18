@@ -142,6 +142,7 @@ function showDashboard() {
 // PLAY DESIGNER
 // ==========================================
 
+
 function showPlayDesigner() {
   const content = document.getElementById("pageContent");
 
@@ -155,7 +156,6 @@ function showPlayDesigner() {
     </div>
 
     <div class="designer-toolbar">
-
       <div class="toolbar-group">
         <label for="field-size">Field Template</label>
         <select id="field-size">
@@ -173,18 +173,138 @@ function showPlayDesigner() {
           <option value="0.25">Quarter Yard</option>
         </select>
       </div>
-
     </div>
 
     <div class="field-designer-container">
-      <div id="football-field" class="football-field">
-        <div class="field-placeholder">
-          Football Field Coming Soon
-        </div>
-      </div>
+      <div id="football-field" class="football-field"></div>
     </div>
   `;
+
+  document.getElementById("field-size").addEventListener(
+    "change",
+    renderFootballField
+  );
+
+  renderFootballField();
 }
+
+// ==========================================
+// FOOTBALL FIELD RENDERER
+// ==========================================
+
+function renderFootballField() {
+  const field = document.getElementById("football-field");
+
+  if (!field) return;
+
+  const fullField =
+    document.getElementById("field-size").value === "full";
+
+  const fieldWidth = 53.333;
+  const fieldLength = fullField ? 120 : 30;
+
+  let markings = "";
+
+  // Yard lines and hash marks
+  for (let y = 0; y <= fieldLength; y++) {
+
+    // Main yard lines every 5 yards
+    if (y % 5 === 0) {
+      markings += `
+        <line x1="0" y1="${y}"
+              x2="${fieldWidth}" y2="${y}"
+              stroke="white"
+              stroke-width="0.09"
+              opacity="0.85"/>
+      `;
+    }
+
+    // Hash marks at every yard
+    if (y % 1 === 0) {
+      markings += `
+        <line x1="13.333" y1="${y - 0.18}"
+              x2="13.333" y2="${y + 0.18}"
+              stroke="white" stroke-width="0.08"/>
+
+        <line x1="40" y1="${y - 0.18}"
+              x2="40" y2="${y + 0.18}"
+              stroke="white" stroke-width="0.08"/>
+      `;
+    }
+
+    // Yard numbers every 10 yards
+    if (y > 0 && y < fieldLength && y % 10 === 0) {
+      let number = y;
+
+      if (fullField && y > 60) {
+        number = 120 - y;
+      }
+
+      markings += `
+        <text x="5" y="${y - 1}"
+              fill="white" font-size="2.1"
+              font-weight="bold"
+              text-anchor="middle">${number}</text>
+
+        <text x="48" y="${y - 1}"
+              fill="white" font-size="2.1"
+              font-weight="bold"
+              text-anchor="middle">${number}</text>
+      `;
+    }
+  }
+
+  let endZones = "";
+
+  if (fullField) {
+    endZones = `
+      <rect x="0" y="0"
+            width="${fieldWidth}" height="10"
+            fill="#1e6134"/>
+
+      <rect x="0" y="110"
+            width="${fieldWidth}" height="10"
+            fill="#1e6134"/>
+
+      <text x="${fieldWidth / 2}" y="5.8"
+            fill="white" font-size="3"
+            text-anchor="middle"
+            font-weight="bold">FREMONT TIGERS</text>
+
+      <text x="${fieldWidth / 2}" y="115.8"
+            fill="white" font-size="3"
+            text-anchor="middle"
+            font-weight="bold">FREMONT TIGERS</text>
+    `;
+  }
+
+  field.innerHTML = `
+    <svg
+      viewBox="0 0 ${fieldWidth} ${fieldLength}"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="${fullField ? "Full football field" : "30 yard football field"}">
+
+      <rect x="0" y="0"
+            width="${fieldWidth}"
+            height="${fieldLength}"
+            fill="#287b43"/>
+
+      ${endZones}
+
+      <rect x="0" y="0"
+            width="${fieldWidth}"
+            height="${fieldLength}"
+            fill="none"
+            stroke="white"
+            stroke-width="0.2"/>
+
+      ${markings}
+
+    </svg>
+  `;
+}
+
 
 // ==========================================
 // PLACEHOLDER PAGES
