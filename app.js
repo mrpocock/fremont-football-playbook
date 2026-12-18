@@ -48,6 +48,8 @@ function navigateTo(page) {
     showCoachingTools();
   } else if (page === "management") {
     showPlaybookManagement();
+  } else if (page === "practice") {
+    showPracticePlanner();
   } else {
     showPlaceholder(page);
   }
@@ -454,6 +456,69 @@ function showPlaybookManagement() {
       <h3>No plays managed yet</h3>
       <p>
         Your organized plays and playbook activity
+        will appear here.
+      </p>
+    </div>
+  `;
+}
+
+
+// ==========================================
+// PRACTICE PLANNER
+// ==========================================
+
+function showPracticePlanner() {
+  const content = document.getElementById("pageContent");
+
+  content.innerHTML = `
+    <div class="welcome-section">
+      <div>
+        <span class="eyebrow">PRIVATE COACHING WORKSPACE</span>
+        <h1>Practice Planner</h1>
+        <p>
+          Build daily practice schedules, organize drills,
+          and manage your team's preparation.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <h3>Practice Overview</h3>
+      <span>Team operations</span>
+    </div>
+
+    <div class="tools-grid">
+
+      <div class="tool-card">
+        <span>📅</span>
+        <h4>Practice Schedule</h4>
+        <p>Organize upcoming practices and weekly schedules.</p>
+      </div>
+
+      <div class="tool-card">
+        <span>⏱</span>
+        <h4>Practice Timeline</h4>
+        <p>Build timed practice periods and schedules.</p>
+      </div>
+
+      <div class="tool-card">
+        <span>🏈</span>
+        <h4>Drill Library</h4>
+        <p>Organize drills by position, group, and skill.</p>
+      </div>
+
+    </div>
+
+    <div class="section-heading">
+      <h3>Today's Practice</h3>
+      <span>Practice management</span>
+    </div>
+
+    <div class="empty-state">
+      <div>📋</div>
+      <h3>No practice scheduled</h3>
+      <p>
+        Your practice schedule and daily practice plans
         will appear here.
       </p>
     </div>
