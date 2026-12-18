@@ -549,3 +549,15 @@ button {
     padding: 10px;
   }
 }
+
+.football-field {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+}
+
+.football-field svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
