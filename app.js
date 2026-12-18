@@ -160,7 +160,6 @@ function showPlayDesigner() {
         <label for="field-size">Field Template</label>
         <select id="field-size">
           <option value="30">30-Yard Template</option>
-          <option value="full">Full Field</option>
         </select>
       </div>
 
@@ -197,11 +196,8 @@ function renderFootballField() {
 
   if (!field) return;
 
-  const fullField =
-    document.getElementById("field-size").value === "full";
-
   const fieldWidth = 53.333;
-  const fieldLength = fullField ? 120 : 30;
+  const fieldLength = 30;
 
   let markings = "";
 
@@ -254,43 +250,18 @@ function renderFootballField() {
     }
   }
 
-  let endZones = "";
-
-  if (fullField) {
-    endZones = `
-      <rect x="0" y="0"
-            width="${fieldWidth}" height="10"
-            fill="#d4a72c"/>
-
-      <rect x="0" y="110"
-            width="${fieldWidth}" height="10"
-            fill="#d4a72c"/>
-
-      <text x="${fieldWidth / 2}" y="5.8"
-            fill="#242424" font-size="3"
-            text-anchor="middle"
-            font-weight="bold">FREMONT TIGERS</text>
-
-      <text x="${fieldWidth / 2}" y="115.8"
-            fill="#242424" font-size="3"
-            text-anchor="middle"
-            font-weight="bold">FREMONT TIGERS</text>
-    `;
-  }
 
   field.innerHTML = `
     <svg
       viewBox="0 0 ${fieldWidth} ${fieldLength}"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label="${fullField ? "Full football field" : "30 yard football field"}">
+      aria-label="30 yard football field">
 
       <rect x="0" y="0"
             width="${fieldWidth}"
             height="${fieldLength}"
             fill="#ffffff"/>
-
-      ${endZones}
 
       <rect x="0" y="0"
             width="${fieldWidth}"
