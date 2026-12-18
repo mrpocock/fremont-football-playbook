@@ -10,6 +10,7 @@ const pageTitles = {
   defense: "Defensive Playbook",
   formations: "Formation Library",
   "coaching-tools": "Coaching Tools",
+  "game-planning": "Game Planning",
   designer: "Play Designer",
   "formation-builder": "Formation Builder",
   practice: "Practice Planning",
@@ -48,6 +49,8 @@ function navigateTo(page) {
     showCoachingTools();
   } else if (page === "management") {
     showPlaybookManagement();
+  } else if (page === "game-planning") {
+    showGamePlanning();
   } else {
     showPlaceholder(page);
   }
@@ -326,7 +329,7 @@ function showCoachingTools() {
         <p>Organize offensive and defensive plays.</p>
       </div>
 
-      <div class="tool-card">
+      <div class="tool-card" data-navigate="game-planning">
         <span>🏈</span>
         <h4>Game Planning</h4>
         <p>Prepare weekly game plans and scouting notes.</p>
@@ -442,6 +445,75 @@ function showPlaybookManagement() {
       <h3>No plays managed yet</h3>
       <p>
         Your organized plays and playbook activity
+        will appear here.
+      </p>
+    </div>
+  `;
+}
+
+
+// ==========================================
+// GAME PLANNING
+// ==========================================
+
+function showGamePlanning() {
+  const content = document.getElementById("pageContent");
+
+  content.innerHTML = `
+    <div class="welcome-section">
+      <div>
+        <span class="eyebrow">PRIVATE COACHING WORKSPACE</span>
+        <h1>Game Planning</h1>
+        <p>
+          Prepare for upcoming opponents, organize scouting
+          information, and develop your weekly game plan.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <h3>Weekly Preparation</h3>
+      <span>Opponent scouting</span>
+    </div>
+
+    <div class="tools-grid">
+
+      <div class="tool-card">
+        <span>🔎</span>
+        <h4>Opponent Scouting</h4>
+        <p>Record opponent tendencies, strengths, and weaknesses.</p>
+      </div>
+
+      <div class="tool-card">
+        <span>🏈</span>
+        <h4>Offensive Game Plan</h4>
+        <p>Organize offensive concepts and weekly play selections.</p>
+      </div>
+
+      <div class="tool-card">
+        <span>🛡</span>
+        <h4>Defensive Game Plan</h4>
+        <p>Organize defensive fronts, coverages, and adjustments.</p>
+      </div>
+
+      <div class="tool-card">
+        <span>📋</span>
+        <h4>Special Teams</h4>
+        <p>Organize kickoff, punt, return, and field goal plans.</p>
+      </div>
+
+    </div>
+
+    <div class="section-heading">
+      <h3>Upcoming Game</h3>
+      <span>Game information</span>
+    </div>
+
+    <div class="empty-state">
+      <div>🏆</div>
+      <h3>No game plan created</h3>
+      <p>
+        Your upcoming opponent and weekly game preparation
         will appear here.
       </p>
     </div>
