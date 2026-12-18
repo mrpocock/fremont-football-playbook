@@ -510,18 +510,92 @@ function showPracticePlanner() {
     </div>
 
     <div class="section-heading">
-      <h3>Today's Practice</h3>
-      <span>Practice management</span>
+  <h3>Create Practice</h3>
+  <span>Practice scheduling</span>
+</div>
+
+<div class="practice-form-card">
+  <form id="practiceForm">
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="practiceName">Practice Name</label>
+        <input
+          type="text"
+          id="practiceName"
+          placeholder="Example: Monday Practice"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="practiceDate">Practice Date</label>
+        <input
+          type="date"
+          id="practiceDate"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="practiceTime">Start Time</label>
+        <input
+          type="time"
+          id="practiceTime"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="practiceDuration">Duration</label>
+        <select id="practiceDuration">
+          <option value="90">90 Minutes</option>
+          <option value="120" selected>2 Hours</option>
+          <option value="150">2.5 Hours</option>
+          <option value="180">3 Hours</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="practiceLocation">Location</label>
+        <input
+          type="text"
+          id="practiceLocation"
+          placeholder="Practice field"
+        >
+      </div>
+
+      <div class="form-group full-width">
+        <label for="practiceNotes">Practice Notes</label>
+        <textarea
+          id="practiceNotes"
+          placeholder="Enter practice objectives or coaching notes..."
+          rows="4"
+        ></textarea>
+      </div>
+
     </div>
 
-    <div class="empty-state">
-      <div>📋</div>
-      <h3>No practice scheduled</h3>
-      <p>
-        Your practice schedule and daily practice plans
-        will appear here.
-      </p>
-    </div>
+    <button type="submit" class="primary-button">
+      Create Practice
+    </button>
+
+  </form>
+</div>
+
+<div class="section-heading">
+  <h3>Scheduled Practices</h3>
+  <span>Practice calendar</span>
+</div>
+
+<div id="practiceList" class="practice-list">
+  <div class="empty-state">
+    <div>📋</div>
+    <h3>No practices scheduled</h3>
+    <p>Your scheduled practices will appear here.</p>
+  </div>
+</div>
   `;
 }
 
