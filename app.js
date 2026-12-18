@@ -505,18 +505,89 @@ function showGamePlanning() {
     </div>
 
     <div class="section-heading">
-      <h3>Upcoming Game</h3>
-      <span>Game information</span>
+  <h3>Opponent Scouting</h3>
+  <span>Weekly opponent information</span>
+</div>
+
+<div class="scouting-form-card">
+  <form id="scoutingForm">
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="opponentName">Opponent Name</label>
+        <input
+          type="text"
+          id="opponentName"
+          placeholder="Enter opponent name"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="gameDate">Game Date</label>
+        <input
+          type="date"
+          id="gameDate"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="opponentRecord">Opponent Record</label>
+        <input
+          type="text"
+          id="opponentRecord"
+          placeholder="Example: 5-2"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="opponentOffense">Offensive System</label>
+        <select id="opponentOffense">
+          <option value="">Select offense</option>
+          <option>Spread</option>
+          <option>Air Raid</option>
+          <option>Wing-T</option>
+          <option>Power I</option>
+          <option>Pro Style</option>
+          <option>Flexbone</option>
+          <option>Multiple</option>
+          <option>Unknown</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="opponentDefense">Defensive System</label>
+        <select id="opponentDefense">
+          <option value="">Select defense</option>
+          <option>4-3</option>
+          <option>3-4</option>
+          <option>4-2-5</option>
+          <option>3-3-5</option>
+          <option>5-2</option>
+          <option>Multiple</option>
+          <option>Unknown</option>
+        </select>
+      </div>
+
+      <div class="form-group full-width">
+        <label for="scoutingNotes">Scouting Notes</label>
+        <textarea
+          id="scoutingNotes"
+          rows="5"
+          placeholder="Enter opponent tendencies, strengths, weaknesses, and other observations..."
+        ></textarea>
+      </div>
+
     </div>
 
-    <div class="empty-state">
-      <div>🏆</div>
-      <h3>No game plan created</h3>
-      <p>
-        Your upcoming opponent and weekly game preparation
-        will appear here.
-      </p>
-    </div>
+    <button type="submit" class="primary-button">
+      Save Scouting Report
+    </button>
+
+  </form>
+</div>
   `;
 }
 
