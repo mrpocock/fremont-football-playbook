@@ -333,12 +333,6 @@ function showCoachingTools() {
       </div>
 
       <div class="tool-card">
-        <span>👥</span>
-        <h4>Player Personnel</h4>
-        <p>Organize player information and depth charts.</p>
-      </div>
-
-      <div class="tool-card">
         <span>📝</span>
         <h4>Team Notes</h4>
         <p>Keep staff notes and coaching information.</p>
